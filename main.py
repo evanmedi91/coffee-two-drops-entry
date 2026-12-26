@@ -1,19 +1,22 @@
-"""Two Drops, Full Confession - one note for make.fun."""
-
+#!/usr/bin/env python3
+# Two Drops, Full Confession: a note for the coffee-machine culprit.
+# Rebuilt entry program; it emits exactly one passive-aggressive note.
 import os
 from pathlib import Path
 
-LINE = (
+NOTE = (
     "To whoever left two drops: congratulations, you have invented "
     "homeopathic coffee - please brew a full pot, or sign this one like art."
 )
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+def pin_the_note() -> Path:
+    counter = Path(os.getenv("MAKEFUN_OUTPUT_DIR") or "/output")
+    counter.mkdir(parents=True, exist_ok=True)
+    pinned = counter / "entry.txt"
+    pinned.write_text(NOTE + chr(10), encoding="utf-8")
+    return pinned
 
 
 if __name__ == "__main__":
-    main()
+    pin_the_note()
